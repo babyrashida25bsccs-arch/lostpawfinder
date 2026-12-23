@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Lost Paw Finder — Firebase Storage rules
+// Deploy with: firebase deploy --only storage
+// Pet photos are community content: signed-in users may view them, uploads
+// are limited to logged-in users and a sane size cap.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    match /pet_reports/{reportId}.jpg {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /profile_photos/{uid}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

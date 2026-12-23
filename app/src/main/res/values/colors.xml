@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="orange_primary">#E8712B</color>
+    <color name="orange_dark">#B85217</color>
+    <color name="cream_background">#FFF8EF</color>
+    <color name="white_surface">#FFFFFF</color>
+    <color name="brown_text">#3B2A20</color>
+    <color name="splash_background">#FFF8EF</color>
+</resources>

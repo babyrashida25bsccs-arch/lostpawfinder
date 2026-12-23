@@ -1,0 +1,68 @@
+rules_version = '2';
+
+// Lost Paw Finder — Firestore security rules
+// Deploy with: firebase deploy --only firestore:rules
+// Private contact details live on report documents; keep reads to signed-in
+// users and writes to the document owner wherever the app sets ownerId/userId.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(ownerId) {
+      return signedIn() && request.auth.uid == ownerId;
+    }
+
+    // users/{uid} — a user can read/update only their own profile document.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid);
+    }
+
+    // missing_pets/{id} and found_pets/{id} — signed-in users may browse
+    // active reports; only the owner may create/update/delete their report.
+    match /missing_pets/{reportId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isOwner(resource.data.ownerId);
+    }
+    match /found_pets/{reportId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow update, delete: if isOwner(resource.data.ownerId);
+    }
+
+    // messages/{id} — sender writes; participants (sender field) read.
+    match /messages/{messageId} {
+      allow read: if signedIn() && resource.data.senderId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.senderId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // notifications/{id} — only the addressed user reads/writes.
+    match /notifications/{notificationId} {
+      allow read, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn();
+      allow update: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // saved_alerts/{userId}_{reportId} — owner only.
+    match /saved_alerts/{savedId} {
+      allow read, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // match_results/{id} — signed-in users may read suggestions; writes are
+    // expected from the app/Cloud Functions on behalf of signed-in users.
+    match /match_results/{matchId} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

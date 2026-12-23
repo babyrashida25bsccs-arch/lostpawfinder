@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Main paw pad -->
+    <path
+        android:fillColor="#FFF8EF"
+        android:pathData="M54,62 C43,62 35,70 35,79 C35,87 42,92 54,92 C66,92 73,87 73,79 C73,70 65,62 54,62 Z" />
+    <!-- Top-left toe -->
+    <path
+        android:fillColor="#FFF8EF"
+        android:pathData="M35,55 C29.5,55 25,49.5 25,43 C25,36.5 29.5,32 35,32 C40.5,32 44,36.5 44,43 C44,49.5 40.5,55 35,55 Z" />
+    <!-- Top-middle-left toe -->
+    <path
+        android:fillColor="#FFF8EF"
+        android:pathData="M47,45 C41.5,45 38,39 38,32 C38,25 41.5,20 47,20 C52.5,20 56,25 56,32 C56,39 52.5,45 47,45 Z" />
+    <!-- Top-middle-right toe -->
+    <path
+        android:fillColor="#FFF8EF"
+        android:pathData="M61,45 C55.5,45 52,39 52,32 C52,25 55.5,20 61,20 C66.5,20 70,25 70,32 C70,39 66.5,45 61,45 Z" />
+    <!-- Top-right toe -->
+    <path
+        android:fillColor="#FFF8EF"
+        android:pathData="M73,55 C67.5,55 64,49.5 64,43 C64,36.5 67.5,32 73,32 C78.5,32 83,36.5 83,43 C83,49.5 78.5,55 73,55 Z" />
+</vector>
